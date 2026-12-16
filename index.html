@@ -20,6 +20,7 @@
     --amber: #f3b45c;
     --ember: #ff5e4e;
     --gilt: #ffc45a;
+    --warn: #ff9a3c;
 
     /* call colors */
     --jg: #ffd24a;
@@ -348,6 +349,19 @@
   .kill-when { font-family: var(--data); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember); display: block; margin-bottom: 7px; }
   .kill-what { font-family: var(--display); font-size: 20px; text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 8px; }
   .kill p { margin: 0; color: #c0cbdb; font-size: 14.5px; }
+  .kills-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+  .kills-head h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.09em; font-size: 16px; margin: 0; font-weight: 600; }
+  .kills-head span { font-size: 13.5px; color: var(--ash); }
+  .kills-head.is-wipe h3 { color: var(--ember); }
+  .kills + .kills-head { margin-top: 30px; }
+  .kills.is-wipe { border-color: rgba(255, 94, 78, 0.45); background: rgba(255, 94, 78, 0.45); }
+  .kills.is-wipe .kill { background: linear-gradient(180deg, rgba(255, 94, 78, 0.13), rgba(255, 94, 78, 0.04)), var(--deep); border-top-width: 4px; }
+  .kills.is-wipe .kill-what { font-size: 22px; }
+  .kills-head.is-death h3 { color: var(--warn); }
+  .kills.is-death { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); border-color: rgba(255, 154, 60, 0.45); background: rgba(255, 154, 60, 0.45); }
+  .kills.is-death .kill { background: linear-gradient(180deg, rgba(255, 154, 60, 0.11), rgba(255, 154, 60, 0.03)), var(--deep); border-top: 4px solid var(--warn); }
+  .kills.is-death .kill-when { color: var(--warn); }
+  .kills.is-death .kill-what { font-size: 22px; }
 
   /* ---------- fight timeline ---------- */
 
@@ -976,7 +990,11 @@
         raid wipes are the ones to focus on.</p>
     </div>
 
-    <div class="kills">
+    <div class="kills-head is-wipe">
+      <h3>Raid wipes</h3>
+      <span>The whole raid dies and the gate starts over. Get these right.</span>
+    </div>
+    <div class="kills is-wipe">
       <div class="kill">
         <span class="kill-when">2-1, Clash</span>
         <h3 class="kill-what">Boulder left standing</h3>
@@ -992,6 +1010,13 @@
         <h3 class="kill-what">Final co-op counter</h3>
         <p>Raid wipe if it fails. Earlier in the mech, getting the color counter wrong kills the others.</p>
       </div>
+    </div>
+
+    <div class="kills-head is-death">
+      <h3>Deaths</h3>
+      <span>These can kill you, not the raid. Revives are unlimited.</span>
+    </div>
+    <div class="kills is-death">
       <div class="kill">
         <span class="kill-when">2-1, every 30 s</span>
         <h3 class="kill-what">900 front beam</h3>
