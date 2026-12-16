@@ -537,13 +537,16 @@
 
   /* Phones: a raid's retired tag sits under its name, so four tabs fit from 360px up. */
   @media (max-width: 860px) {
-    .raid-tab:has(small) { flex-direction: column; justify-content: center; align-items: flex-start; line-height: 1.15; }
-    .raid-tab small { margin-left: 0; }
+    .raid-tab:has(small) { display: grid; grid-template-columns: auto 1fr; align-content: center; line-height: 1.15; }
+    .raid-tab small { grid-column: 1 / -1; margin-left: 0; }
+  }
+
+  @media (max-width: 680px) {
+    .raid-ext { display: none; }
   }
 
   @media (max-width: 580px) {
     .raid-tab { padding-inline: 10px; }
-    .raid-ext { display: none; }
   }
 
   @media (max-width: 520px) {

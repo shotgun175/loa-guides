@@ -686,13 +686,16 @@
 
   /* Phones: a raid's retired tag sits under its name, so four tabs fit from 360px up. */
   @media (max-width: 860px) {
-    .raid-tab:has(small) { flex-direction: column; justify-content: center; align-items: flex-start; line-height: 1.15; }
-    .raid-tab small { margin-left: 0; }
+    .raid-tab:has(small) { display: grid; grid-template-columns: auto 1fr; align-content: center; line-height: 1.15; }
+    .raid-tab small { grid-column: 1 / -1; margin-left: 0; }
+  }
+
+  @media (max-width: 680px) {
+    .raid-ext { display: none; }
   }
 
   @media (max-width: 580px) {
     .raid-tab { padding-inline: 10px; }
-    .raid-ext { display: none; }
     .shots-toggle > summary { padding: 12px 14px; font-size: 13.5px; letter-spacing: 0.05em; }
     .shots-toggle > summary small { display: block; margin: 3px 0 0 24px; }
     .shots-toggle[open] small.when-open { display: block; }
@@ -1184,8 +1187,8 @@
               Sacred Bomb to avoid the stun.</li>
             <li><strong>Read the glow:</strong> then comes a new pattern that kills people. The wind blows two
               times.</li>
-            <li><strong>Hand glowing:</strong> go to the right edge and dodge the rectangle push, then spacebar to his
-              backside for the second wind.</li>
+            <li><strong>Hand glowing:</strong> go to the right edge (where Memorizer's cursor points in the clip) and dodge
+              the rectangle push, then spacebar to his backside for the second wind.</li>
             <li><strong>Foot glowing:</strong> he charges his foot. The safe zone is the top left, then spacebar to his
               backside for the second wind.</li>
           </ol>
@@ -1259,8 +1262,9 @@
           <ul class="calls"><li class="call is-coop">Co-op counter</li><li class="call is-counter">Counter</li><li class="call is-jg">JG</li></ul>
           <p>No difference from the original, but a raid wipe if you fail. It comes in two versions.</p>
           <ol class="steps">
-            <li><strong>Back step into co-op counter:</strong> look at his color to decide whether to counter. In
-              the footage it's yellow, yellow, yellow again, so counter. Get it wrong and you kill the others.</li>
+            <li><strong>Back step into co-op counter:</strong> look at his color to decide whether to counter. If he's
+              <strong>yellow, counter</strong>; in the footage it's yellow, yellow, yellow again. What he says for purple
+              is unclear in the audio, so see Maxroll's rule below. Get it wrong and you kill the others.</li>
             <li><strong>Counters and guards:</strong> in a random order (his footage opens with a guard, not the
               counter), with a co-op counter at the end. Failing that one is a raid wipe.</li>
           </ol>
